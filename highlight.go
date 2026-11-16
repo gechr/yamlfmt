@@ -4,9 +4,9 @@ import (
 	"bytes"
 	"io"
 
-	"github.com/alecthomas/chroma/v2"
-	"github.com/alecthomas/chroma/v2/formatters"
-	"github.com/alecthomas/chroma/v2/lexers"
+	"github.com/alecthomas/chroma/v3"
+	"github.com/alecthomas/chroma/v3/formatters"
+	"github.com/alecthomas/chroma/v3/lexers"
 	"github.com/gechr/x/terminal"
 )
 
@@ -65,7 +65,7 @@ func newHighlighter() *highlighter {
 // write highlights src and writes it to w. The formatter writes one escape
 // sequence per token, so the result is collected first and written once.
 func (h *highlighter) write(w io.Writer, src []byte) error {
-	tokens, err := h.lexer.Tokenise(nil, string(src))
+	tokens, err := h.lexer.Tokenise(string(src))
 	if err != nil {
 		return err
 	}
